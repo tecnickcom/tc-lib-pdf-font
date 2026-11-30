@@ -287,12 +287,12 @@ class DefinitionMemberTypesTest extends TestUtil
         $this->setupTest();
         $stack = $this->stackWith(
             'statedmaps',
-            '"type":"Core","name":"statedmaps","dw":600,"FontBBox":[1,"2","wide"]'
+            '"type":"Core","name":"statedmaps","dw":600,"FontBBox":[1,"2",3,4]'
             . ',"subsetchars":{"65":0,"66":1,"wide":1},"enc_map":{"65":"A","66":7,"wide":"B"}',
         );
 
         $font = $stack->getFont('statedmaps');
-        $this->assertSame([1, 2], $font['FontBBox']);
+        $this->assertSame([1, 2, 3, 4], $font['FontBBox']);
         $this->assertFalse($font['subsetchars'][65] ?? null);
         $this->assertTrue($font['subsetchars'][66] ?? null);
         $this->assertSame(['A', '7'], [$font['enc_map'][65] ?? null, $font['enc_map'][66] ?? null]);

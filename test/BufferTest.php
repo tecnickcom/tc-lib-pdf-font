@@ -289,4 +289,29 @@ class BufferTest extends TestUtil
         $font = $stack->getFont('pdfahelveticaBI');
         $this->assertNotEmpty($font);
     }
+
+    /**
+     * A repeated request for a buffered font returns what the first request returned.
+     *
+     * @throws \Com\Tecnick\File\Exception
+     * @throws \Com\Tecnick\Pdf\Font\Exception
+     * @throws \RangeException
+     */
+    public function testAddFontRepeatedRequestReturnsSameStyles(): void
+    {
+        $this->setupTest();
+        $indir = \dirname(__DIR__) . '/util/vendor/tecnickcom/tc-font-mirror/';
+        new \Com\Tecnick\Pdf\Font\Import($indir . 'freefont/FreeSans.ttf');
+
+        $requests = [['freesans', 'bu'], ['freesansI', ''], ['freesans', ''], ['FreeSans', 'i']];
+        $objnum = 1;
+        $stack = new \Com\Tecnick\Pdf\Font\Stack(1);
+        foreach ($requests as [$family, $style]) {
+            $fresh = new \Com\Tecnick\Pdf\Font\Stack(1);
+            $freshnum = 1;
+            $expected = $fresh->addFont($freshnum, $family, $style);
+            $this->assertSame($expected, $stack->addFont($objnum, $family, $style));
+            $this->assertSame($expected, $stack->addFont($objnum, $family, $style));
+        }
+    }
 }
