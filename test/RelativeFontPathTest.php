@@ -3,7 +3,6 @@
 /**
  * RelativeFontPathTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ use Com\Tecnick\Pdf\Font\Import;
  * The trusted root of an import is the directory of the font, so the path is resolved to
  * its canonical form before the allowlist is built.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

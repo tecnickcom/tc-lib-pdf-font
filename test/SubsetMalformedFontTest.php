@@ -3,7 +3,6 @@
 /**
  * SubsetMalformedFontTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Pdf\Font\Subset;
 /**
  * Subsetting of a truncated or corrupt font program.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

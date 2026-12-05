@@ -3,7 +3,6 @@
 /**
  * FixedPitchFlagTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ use Com\Tecnick\Pdf\Font\Import;
  * Import::initFlags() guesses it from substrings of the file name, and getPostData() then
  * clears or raises the bit according to what the table declares.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

@@ -3,7 +3,6 @@
 /**
  * FontTypeTest.php
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -23,7 +22,6 @@ use Com\Tecnick\Pdf\Font\Import;
 /**
  * FontType enum test
  *
- * @since     2026-07-17
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

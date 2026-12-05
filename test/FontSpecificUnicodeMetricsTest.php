@@ -3,7 +3,6 @@
 /**
  * FontSpecificUnicodeMetricsTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Pdf\Font\Stack;
  * The Adobe Glyph List codepoint of a glyph name has no relation to the code such a font
  * gives that glyph, and Stack reads 'cwu' before 'cw' and 'cbboxu' before 'cbbox'.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

@@ -3,7 +3,6 @@
 /**
  * CmapSubtableBoundsTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ use Com\Tecnick\Pdf\Font\Load;
  * A cmap subtable declaring more entries than it holds must stop at the end of the cmap
  * table, rather than turn the bytes of the table that follows it into glyph indexes.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

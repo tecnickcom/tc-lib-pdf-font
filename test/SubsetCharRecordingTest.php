@@ -3,7 +3,6 @@
 /**
  * SubsetCharRecordingTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -32,7 +31,6 @@ use Com\Tecnick\Pdf\Font\Zlib;
  * subset is seeded with the codes 0..255, so only a character above 255 depends on the
  * codepoint being recorded.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

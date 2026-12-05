@@ -3,7 +3,6 @@
 /**
  * SfntRecordCountTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Pdf\Font\Import\TrueType;
  * checkTableBounds() says nothing about the counts stored inside the tables, so each count
  * is clamped to the number of records its table can hold.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

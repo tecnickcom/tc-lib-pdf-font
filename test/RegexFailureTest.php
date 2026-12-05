@@ -3,7 +3,6 @@
 /**
  * RegexFailureTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -30,7 +29,6 @@ use Com\Tecnick\Pdf\Font\Stack;
  * The JIT compiler does not honour pcre.backtrack_limit, so it is turned off for the
  * duration of each test.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

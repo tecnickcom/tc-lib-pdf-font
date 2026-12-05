@@ -3,7 +3,6 @@
 /**
  * SubsetCharAggregationTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ use Com\Tecnick\Pdf\Font\Zlib;
  * A program shared by several fonts is emitted once, so the characters used by all of them
  * are collected together, and only the enabled entries are kept.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

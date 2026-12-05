@@ -3,7 +3,6 @@
 /**
  * ArtifactNameSanitizationTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ use Com\Tecnick\Pdf\Font\Import;
  * The extension of the input file is reduced to lowercase alphanumeric characters before it
  * reaches the symbolic link of linked mode or the definition file.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

@@ -3,7 +3,6 @@
 /**
  * NonFiniteFontMetricsTest.php
  *
- * @since     2026-08-27
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * Each is treated as no value, so the current font is inherited or the default applies, the
  * way a null does.
  *
- * @since     2026-08-27
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

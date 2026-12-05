@@ -3,7 +3,6 @@
 /**
  * TypeOneCharstringWidthTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ use Com\Tecnick\Pdf\Font\Load;
  * Both Type 1 width commands are recognised, and an escaped command is consumed as the two
  * byte sequence it is.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

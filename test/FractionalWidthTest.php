@@ -3,7 +3,6 @@
 /**
  * FractionalWidthTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ use Com\Tecnick\Pdf\Encrypt\Exception as EncException;
  * A definition file may spell a width as a float or as a numeric string, and each width is
  * rounded to an integer before it reaches the /W array.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

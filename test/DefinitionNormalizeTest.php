@@ -3,7 +3,6 @@
 /**
  * DefinitionNormalizeTest.php
  *
- * @since     2026-11-30
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -21,7 +20,6 @@ use Com\Tecnick\Pdf\Font\Definition;
 /**
  * Normalizing the list and map members of a decoded font definition file.
  *
- * @since     2026-11-30
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

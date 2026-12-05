@@ -3,7 +3,6 @@
 /**
  * CmapFormat2BoundTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Pdf\Font\Import\TrueType;
  * The array is clamped with 'min(cmapEnd, strlen(font))', whatever entry counts the
  * sub-headers declare.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

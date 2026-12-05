@@ -3,7 +3,6 @@
 /**
  * SpyFontSubsetCache.php
  *
- * @since     2026-06-16
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -21,7 +20,6 @@ use Com\Tecnick\Pdf\Font\FontSubsetCacheInterface;
 /**
  * In-memory FontSubsetCacheInterface implementation that records the accesses.
  *
- * @since     2026-06-16
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

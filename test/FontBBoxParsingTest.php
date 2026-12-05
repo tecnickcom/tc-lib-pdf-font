@@ -3,7 +3,6 @@
 /**
  * FontBBoxParsingTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The four values are written as a PDF array literal: any run of whitespace separates them
  * and the brackets are optional.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

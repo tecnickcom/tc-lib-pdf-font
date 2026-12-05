@@ -3,7 +3,6 @@
 /**
  * CoreMetricsTest.php
  *
- * @since     2026-05-05
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -28,7 +27,6 @@ use PHPUnit\Framework\TestCase;
  * Verifies that Import\Core maps the AFM widths of Helvetica to the WinAnsi
  * byte positions (cw) and to the Unicode codepoints (cwu).
  *
- * @since     2026-05-05
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

@@ -3,7 +3,6 @@
 /**
  * FontMetricCacheTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ use Com\Tecnick\Pdf\Font\Stack;
  * Every entry holds the glyph width and bounding box maps of the font scaled to one size,
  * and the least recently used entries beyond the bound are dropped.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

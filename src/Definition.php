@@ -5,7 +5,6 @@ declare(strict_types=1);
 /**
  * Definition.php
  *
- * @since     2026-08-27
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ namespace Com\Tecnick\Pdf\Font;
  * Each member is read at the shape of its entry in Load::DEFAULT_DATA. A member that cannot
  * be read that way, or that Load::DEFAULT_DATA does not declare, is dropped.
  *
- * @since     2026-08-27
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

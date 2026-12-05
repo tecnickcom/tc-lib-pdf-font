@@ -3,7 +3,6 @@
 /**
  * CidFont0WidthsTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ use Com\Tecnick\Pdf\Font\Stack;
  * A CID-0 font is not embedded, so there is no program to subset and the subset flag is
  * cleared. Its widths are emitted by CID.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

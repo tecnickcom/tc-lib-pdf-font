@@ -3,7 +3,6 @@
 /**
  * FontFamilyLicenseTermsTest.php
  *
- * @since     2026-11-19
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -19,7 +18,6 @@ namespace Test;
 /**
  * Licence terms written by util/bulk_convert.php for each font family.
  *
- * @since     2026-11-19
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

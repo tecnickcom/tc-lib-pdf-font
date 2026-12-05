@@ -3,7 +3,6 @@
 /**
  * ReadOnlyFileHelper.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ use Com\Tecnick\File\File as ObjFile;
  * A stream that refuses the data is how a full disk, an exceeded quota or a failing device
  * surfaces to fwrite().
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

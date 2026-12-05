@@ -3,7 +3,6 @@
 /**
  * PackageFontsTest.php
  *
- * @since     2026-11-15
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -32,7 +31,6 @@ use PHPUnit\Framework\Attributes\RunInSeparateProcess;
  * Each test runs with K_PATH_FONTS set to an empty directory and with font files placed
  * in the package input directory (getInputPath()).
  *
- * @since     2026-11-15
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

@@ -3,7 +3,6 @@
 /**
  * SubsetChecksumTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Pdf\Font\Subset;
  * Every table checksum of a subset font program is computed from the bytes it emits, the
  * edited 'head' table included.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

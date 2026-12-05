@@ -3,7 +3,6 @@
 /**
  * SubsetTest.php
  *
- * @since     2026-05-01
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -19,7 +18,6 @@ namespace Test;
 /**
  * Subset Test
  *
- * @since     2026-05-01
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

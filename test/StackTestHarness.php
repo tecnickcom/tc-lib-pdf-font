@@ -3,7 +3,6 @@
 /**
  * StackTestHarness.php
  *
- * @since     2026-08-27
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -19,7 +18,6 @@ namespace Test;
 /**
  * Test helper exposing the protected metric helpers of Stack.
  *
- * @since     2026-08-27
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

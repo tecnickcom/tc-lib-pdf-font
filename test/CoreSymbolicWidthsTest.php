@@ -3,7 +3,6 @@
 /**
  * CoreSymbolicWidthsTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Pdf\Font\Import;
  * AFM 'C' column holds the code. Every other core font is emitted as WinAnsiEncoding, where
  * the glyph name selects the byte.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

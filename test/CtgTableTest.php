@@ -3,7 +3,6 @@
 /**
  * CtgTableTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -23,7 +22,6 @@ use Com\Tecnick\Pdf\Font\Stack;
  * Covers the CIDToGIDMap artifact: loading it at encoding time and embedding it for the
  * composite fonts that address glyphs by codepoint rather than by glyph index.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

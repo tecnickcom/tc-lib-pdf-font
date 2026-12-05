@@ -3,7 +3,6 @@
 /**
  * TypeOneInternalsTest.php
  *
- * @since     2026-05-05
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -22,7 +21,6 @@ use Com\Tecnick\Pdf\Font\Import\TypeOne;
 /**
  * Tests for protected methods of Import\TypeOne exercised via reflection.
  *
- * @since     2026-05-05
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

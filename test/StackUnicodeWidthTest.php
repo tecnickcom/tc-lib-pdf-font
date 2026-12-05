@@ -3,7 +3,6 @@
 /**
  * StackUnicodeWidthTest.php
  *
- * @since     2026-05-05
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ use Com\Tecnick\Pdf\Font\Stack;
  * Verifies that Stack::getCharWidth() resolves the widths of the non-ASCII
  * codepoints through the cwu table filled by the Core font import.
  *
- * @since     2026-05-05
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

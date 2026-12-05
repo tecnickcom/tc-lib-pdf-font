@@ -3,7 +3,6 @@
 /**
  * CharMetricLookupTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ use Com\Tecnick\Pdf\Font\Stack;
  * The character code of a glyph is not its codepoint on these fonts, and a font only
  * declares the glyphs it carries.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

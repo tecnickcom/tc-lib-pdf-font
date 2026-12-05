@@ -3,7 +3,6 @@
 /**
  * CidSetStreamTest.php
  *
- * @since     2026-11-02
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -23,7 +22,6 @@ use Com\Tecnick\Pdf\Font\Exception as FontException;
 /**
  * Tests for the CIDSet stream of the subset TrueTypeUnicode fonts
  *
- * @since     2026-11-02
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

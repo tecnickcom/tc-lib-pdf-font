@@ -3,7 +3,6 @@
 /**
  * LoadTestHarness.php
  *
- * @since     2026-05-21
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -19,7 +18,6 @@ namespace Test;
 /**
  * Test harness exposing the protected members of Load.
  *
- * @since     2026-05-21
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

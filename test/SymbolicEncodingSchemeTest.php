@@ -3,7 +3,6 @@
 /**
  * SymbolicEncodingSchemeTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ use Com\Tecnick\Pdf\Font\Import;
  * The known Latin text schemes are the closed set: anything outside it reads its codes from
  * the AFM 'C' column and carries a Symbolic descriptor.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

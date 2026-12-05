@@ -3,7 +3,6 @@
 /**
  * TypeOneSegmentsTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Pdf\Font\Zlib;
  * A PFB file is a sequence of [0x80, type, uint32 length] segments: the eexec data may span
  * several binary segments, and an ASCII trailer closes the font.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

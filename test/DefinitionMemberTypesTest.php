@@ -3,7 +3,6 @@
 /**
  * DefinitionMemberTypesTest.php
  *
- * @since     2026-08-27
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -29,7 +28,6 @@ use Com\Tecnick\Pdf\Font\Stack;
  * A member may carry any JSON value, and is read at the type of its entry in the font data.
  * One that cannot be read that way is dropped and the default applies.
  *
- * @since     2026-08-27
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

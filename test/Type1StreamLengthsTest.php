@@ -3,7 +3,6 @@
 /**
  * Type1StreamLengthsTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ use Com\Tecnick\Pdf\Font\Stack;
  * A Type1 stream declares the length of the clear text portion as /Length1 and the length
  * of the eexec encrypted one as /Length2, however the program is stored.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

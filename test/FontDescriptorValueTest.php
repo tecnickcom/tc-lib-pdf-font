@@ -3,7 +3,6 @@
 /**
  * FontDescriptorValueTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ use Com\Tecnick\Pdf\Encrypt\Exception as EncException;
  * An entry of the descriptor may carry any JSON value. Only a number or a non empty string
  * has a form in the dictionary; everything else is dropped.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

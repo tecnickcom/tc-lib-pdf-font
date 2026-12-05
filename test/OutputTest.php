@@ -3,7 +3,6 @@
 /**
  * OutputTest.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ use Com\Tecnick\Pdf\Font\Exception as FontException;
 /**
  * Output Test
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

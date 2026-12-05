@@ -3,7 +3,6 @@
 /**
  * RepeatedSubsetRequestTest.php
  *
- * @since     2026-08-27
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Pdf\Font\Stack;
  * A font is subset only when every request for it asked for a subset, whichever request
  * comes first.
  *
- * @since     2026-08-27
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

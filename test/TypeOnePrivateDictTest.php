@@ -3,7 +3,6 @@
 /**
  * TypeOnePrivateDictTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -22,7 +21,6 @@ namespace Test;
  * '/BlueValues' only approximates the cap height and the x-height, so it applies only when
  * the dict declares no '/CapHeight'.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

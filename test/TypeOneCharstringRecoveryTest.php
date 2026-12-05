@@ -3,7 +3,6 @@
 /**
  * TypeOneCharstringRecoveryTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -31,7 +30,6 @@ use Com\Tecnick\Pdf\Font\Import;
  * A font with no encoding array of its own falls back to cp1252, where 'space' is both 32
  * and 160 and 'hyphen' both 45 and 173, and each code gets the width of the glyph.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

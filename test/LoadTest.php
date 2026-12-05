@@ -3,7 +3,6 @@
 /**
  * LoadTest.php
  *
- * @since     2026-05-21
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -19,7 +18,6 @@ namespace Test;
 /**
  * Load Test
  *
- * @since     2026-05-21
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

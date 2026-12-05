@@ -3,7 +3,6 @@
 /**
  * OutputTestOutput.php
  *
- * @since     2026-06-16
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -19,7 +18,6 @@ namespace Test;
 /**
  * Test helper exposing the protected members of Output.
  *
- * @since     2026-06-16
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

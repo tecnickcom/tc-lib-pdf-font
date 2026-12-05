@@ -3,7 +3,6 @@
 /**
  * SubsetLicenseTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -30,7 +29,6 @@ use Com\Tecnick\Pdf\Font\Subset;
  * Bit 8 of the OS/2 fsType field ("No Subsetting") permits embedding but forbids emitting
  * a reduced program, so the whole font is embedded.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

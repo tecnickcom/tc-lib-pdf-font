@@ -3,7 +3,6 @@
 /**
  * EncodingDifferencesTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ use Com\Tecnick\Pdf\Font\Import;
  * The /Differences array names the codes of the font encoding that do not hold the glyph
  * WinAnsi puts at them, and states a run of consecutive codes once.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

@@ -3,7 +3,6 @@
 /**
  * TrueTypeNoIconvHarness.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -20,7 +19,6 @@ namespace Test;
  * Test helper simulating a build without the iconv extension, which is only a suggested
  * dependency of this library.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

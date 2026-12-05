@@ -3,7 +3,6 @@
 /**
  * FontProgramInflationBoundTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -29,7 +28,6 @@ use Com\Tecnick\Pdf\Font\Stack;
  * Subsetting uncompresses the '.z' artifact bounded by the lengths the definition file
  * records for the program, and rejects a stream expanding past them.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

@@ -3,7 +3,6 @@
 /**
  * GidEncodingTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -22,7 +21,6 @@ use Com\Tecnick\Pdf\Font\Exception as FontException;
 /**
  * Tests for the CID == GID encoding of the TrueTypeUnicode fonts
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

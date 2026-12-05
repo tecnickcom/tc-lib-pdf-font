@@ -3,7 +3,6 @@
 /**
  * FontFileSharedNameTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -27,7 +26,6 @@ use Com\Tecnick\Pdf\Font\Zlib;
  * The program of each font is emitted once and referenced by every font backed by it, and
  * the directory takes part in the identity of the file.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

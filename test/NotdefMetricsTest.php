@@ -3,7 +3,6 @@
 /**
  * NotdefMetricsTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ use Com\Tecnick\Pdf\Font\Load;
  * A TrueType cmap may point a codepoint at glyph 0 explicitly: no advance and no bounding
  * box are recorded for it, so it is reported as missing and can be substituted.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

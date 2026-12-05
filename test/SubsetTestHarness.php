@@ -3,7 +3,6 @@
 /**
  * SubsetTestHarness.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -20,7 +19,6 @@ namespace Test;
  * Test helper exposing the table-rewriting internals of Subset without running the
  * full constructor chain.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

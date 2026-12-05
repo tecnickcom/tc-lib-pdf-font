@@ -3,7 +3,6 @@
 /**
  * TypeOneUnicodeMetricsTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -29,7 +28,6 @@ use Com\Tecnick\Pdf\Font\Stack;
  * and the two differ over the whole 0x80-0x9F block of WinAnsiEncoding. The '.notdef' glyph
  * name resolves to no character code.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

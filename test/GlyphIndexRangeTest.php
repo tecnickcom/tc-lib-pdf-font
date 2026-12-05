@@ -3,7 +3,6 @@
 /**
  * GlyphIndexRangeTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -25,7 +24,6 @@ use Com\Tecnick\Pdf\Font\Stack;
  * An index above 0xFFFF read from the 'ctgu' member of a definition file is reported as
  * .notdef.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

@@ -3,7 +3,6 @@
 /**
  * ImportInternalsTest.php
  *
- * @since     2026-05-05
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -23,7 +22,6 @@ use Com\Tecnick\Pdf\Font\Import;
 /**
  * Tests for the protected methods of Import invoked through reflection.
  *
- * @since     2026-05-05
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

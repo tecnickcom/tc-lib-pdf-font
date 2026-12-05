@@ -3,7 +3,6 @@
 /**
  * TrueTypeItalicFlagTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -22,7 +21,6 @@ use Com\Tecnick\Pdf\Font\Import;
  * The italic descriptor bit of a TrueType font is settled by the font program, not by the
  * guess Import::initFlags() makes from the file name.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

@@ -3,7 +3,6 @@
 /**
  * TypeOneDeclaredEncodingWidthsTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -24,7 +23,6 @@ use Com\Tecnick\Unicode\Data\Encoding;
  * The /Widths array of an emitted Type 1 font is indexed by the encoding the font
  * dictionary declares, which overrides the built-in encoding array of the program.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

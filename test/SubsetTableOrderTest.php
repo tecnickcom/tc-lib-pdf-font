@@ -3,7 +3,6 @@
 /**
  * SubsetTableOrderTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -31,7 +30,6 @@ use Com\Tecnick\Pdf\Font\Zlib;
  * The sfnt specification requires the entries of a table directory to be in ascending tag
  * order, so the subset sorts them rather than inheriting the order of the input program.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

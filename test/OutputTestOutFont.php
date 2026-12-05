@@ -3,7 +3,6 @@
 /**
  * OutputTestOutFont.php
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -22,7 +21,6 @@ use Com\Tecnick\Pdf\Encrypt\Exception as EncException;
 /**
  * Test helper exposing the protected members of OutFont.
  *
- * @since     2011-05-23
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

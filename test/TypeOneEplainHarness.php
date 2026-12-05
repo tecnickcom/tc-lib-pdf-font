@@ -3,7 +3,6 @@
 /**
  * TypeOneEplainHarness.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -22,7 +21,6 @@ namespace Test;
  * extractEplainInfo() decrypts the eexec portion itself, so the fixtures are supplied in
  * its place and exercise how the entries of the decrypted dict are read.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

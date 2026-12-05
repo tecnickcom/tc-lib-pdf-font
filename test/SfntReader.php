@@ -3,7 +3,6 @@
 /**
  * SfntReader.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -22,7 +21,6 @@ namespace Test;
  * The table directory, the loca table and the glyph offsets are read here independently of
  * the library under test.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>

@@ -3,7 +3,6 @@
 /**
  * CmapEntryBudgetTest.php
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
@@ -26,7 +25,6 @@ use Com\Tecnick\Pdf\Font\Load;
  * The budget bounds the metrics extracted from a font program by the number of glyphs it
  * carries. The terminating segment of a format 4 subtable maps nothing and is not charged.
  *
- * @since     2026-08-14
  * @category  Library
  * @package   PdfFont
  * @author    Nicola Asuni <info@tecnick.com>
