@@ -216,13 +216,19 @@ class VariationSequenceTest extends TestUtil
     {
         $stack = $this->getStack();
 
-        // two single codepoints sharing a glyph keep the first one
+        // every text after the first one gets its own code, reused when the text comes back
         $this->assertSame(2, $stack->addUsedGlyph('ivstest', 2, [0x41]));
-        $this->assertSame(2, $stack->addUsedGlyph('ivstest', 2, [0x61]));
+        $this->assertSame(8, $stack->addUsedGlyph('ivstest', 2, [0x61]));
         $this->assertSame(2, $stack->addUsedGlyph('ivstest', 2, [0x41]));
-        $this->assertSame(8, $stack->addUsedGlyph('ivstest', 2, [0x41, 0xFE00]));
-        $this->assertSame(8, $stack->addUsedGlyph('ivstest', 2, [0x41, 0xFE00]));
-        $this->assertSame(9, $stack->addUsedGlyph('ivstest', 2, [0x61, 0xFE00]));
+        $this->assertSame(8, $stack->addUsedGlyph('ivstest', 2, [0x61]));
+        $this->assertSame(9, $stack->addUsedGlyph('ivstest', 2, [0x41, 0xFE00]));
+        $this->assertSame(9, $stack->addUsedGlyph('ivstest', 2, [0x41, 0xFE00]));
+        $this->assertSame(10, $stack->addUsedGlyph('ivstest', 2, [0x61, 0xFE00]));
+
+        $font = $stack->getFont('ivstest');
+        $this->assertSame([8 => 2, 9 => 2, 10 => 2], $font['usedalias']);
+        $this->assertSame([2 => 0x41, 8 => 0x61, 9 => 0x41, 10 => 0x61], $font['usedgid']);
+        $this->assertSame([9 => [0x41, 0xFE00], 10 => [0x61, 0xFE00]], $font['usedseq']);
 
         $this->assertThrowsMessage(
             FontException::class,
@@ -245,7 +251,8 @@ class VariationSequenceTest extends TestUtil
     }
 
     /**
-     * Without a glyph count, or past the last 16-bit code, a shared glyph keeps its first text.
+     * Without a glyph count in the definition or the font program, or past the last 16-bit
+     * code, a shared glyph keeps its first text.
      *
      * @throws FileException
      * @throws FontException
@@ -259,6 +266,7 @@ class VariationSequenceTest extends TestUtil
         /** @var array<string, array<string, mixed>> $fonts */
         $fonts = $prop->getValue($stack);
         $fonts['ivstest']['numGlyphs'] = 0;
+        $fonts['ivstest']['file'] = 'missing-program.z';
         $prop->setValue($stack, $fonts);
         $this->assertSame(2, $stack->addUsedGlyph('ivstest', 2, [0x41]));
         $this->assertSame(2, $stack->addUsedGlyph('ivstest', 2, [0x41, 0xFE00]));
