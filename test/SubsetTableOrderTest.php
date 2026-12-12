@@ -150,6 +150,8 @@ class SubsetTableOrderTest extends TestUtil
 
     /**
      * Returns a copy of a font program with the records of its table directory reversed.
+     *
+     * @throws \RangeException if the table directory is truncated.
      */
     private function reverseTableDirectory(string $program): string
     {

@@ -15,6 +15,8 @@
 
 namespace Test;
 
+use Com\Tecnick\File\Byte;
+
 /**
  * Minimal reader of the sfnt structures a test needs to inspect an emitted font program.
  *
@@ -37,15 +39,19 @@ final class SfntReader
      */
     private array $records = [];
 
+    /**
+     * @throws \RangeException if the table directory is truncated.
+     */
     public function __construct(
         private readonly string $program,
     ) {
-        $count = $this->readUShort($this->program, 4);
+        $data = new Byte($this->program);
+        $count = $data->getUShort(4);
         for ($idx = 0; $idx < $count; ++$idx) {
             $record = 12 + ($idx * 16);
             $this->records[\substr($this->program, $record, 4)] = [
-                'offset' => $this->readULong($this->program, $record + 8),
-                'length' => $this->readULong($this->program, $record + 12),
+                'offset' => $data->getULong($record + 8),
+                'length' => $data->getULong($record + 12),
             ];
         }
     }
@@ -97,6 +103,7 @@ final class SfntReader
      * Returns the number of bytes the glyf table stores for a glyph index.
      *
      * @throws \LogicException if the program carries no loca or head table.
+     * @throws \RangeException if the head or loca table is truncated.
      */
     public function getGlyphLength(int $gid): int
     {
@@ -107,31 +114,16 @@ final class SfntReader
      * Returns the glyf offset the loca table declares for a glyph index.
      *
      * @throws \LogicException if the program carries no loca or head table.
+     * @throws \RangeException if the head or loca table is truncated.
      */
     private function getLocaEntry(int $index): int
     {
-        $loca = $this->getTable('loca');
+        $loca = new Byte($this->getTable('loca'));
         // head.indexToLocFormat, at offset 50: zero selects the short (halved) offsets
-        if ($this->readUShort($this->getTable('head'), 50) === 0) {
-            return $this->readUShort($loca, $index * 2) * 2;
+        if ((new Byte($this->getTable('head')))->getUShort(50) === 0) {
+            return $loca->getUShort($index * 2) * 2;
         }
 
-        return $this->readULong($loca, $index * 4);
-    }
-
-    /**
-     * Returns the big-endian 16-bit value stored at the given position.
-     */
-    private function readUShort(string $data, int $offset): int
-    {
-        return (\ord($data[$offset] ?? "\x00") << 8) | \ord($data[$offset + 1] ?? "\x00");
-    }
-
-    /**
-     * Returns the big-endian 32-bit value stored at the given position.
-     */
-    private function readULong(string $data, int $offset): int
-    {
-        return ($this->readUShort($data, $offset) << 16) | $this->readUShort($data, $offset + 2);
+        return $loca->getULong($index * 4);
     }
 }
