@@ -90,13 +90,14 @@ class VariationSequenceTest extends TestUtil
     }
 
     /**
-     * A font with no format 14 subtable keeps a definition file without the sequence members.
+     * A font with no format 14 subtable has a definition file without the sequence members,
+     * and with its glyph count.
      *
      * @throws FileException
      * @throws FontException
      * @throws \RangeException
      */
-    public function testImportWithoutSequencesWritesNoSequenceMember(): void
+    public function testImportWithoutSequencesWritesTheGlyphCountOnly(): void
     {
         $this->setupTest();
         new \Com\Tecnick\Pdf\Font\Import(
@@ -106,7 +107,7 @@ class VariationSequenceTest extends TestUtil
 
         $this->assertStringNotContainsString('"uvs"', $json);
         $this->assertStringNotContainsString('"gw"', $json);
-        $this->assertStringNotContainsString('"numGlyphs"', $json);
+        $this->assertStringContainsString('"numGlyphs":6272,', $json);
     }
 
     public function testIsVariationSelector(): void
