@@ -79,6 +79,16 @@ class GlyphCountTest extends TestUtil
     }
 
     /**
+     * The last of two maxp records is read, as the TrueType importer does.
+     */
+    public function testReadsTheLastOfDuplicateRecords(): void
+    {
+        $maxp = "\x00\x00\x50\x00" . \pack('n', 11) . "\x00\x00\x50\x00" . \pack('n', 22);
+        $program = self::program("\x00\x01\x00\x00", [['maxp', 44, 6], ['maxp', 50, 6]], $maxp);
+        $this->assertSame(22, GlyphCount::read($program, false));
+    }
+
+    /**
      * A maxp table far into the program is reached across many compressed chunks.
      */
     public function testInflatesUpToTheGlyphCount(): void

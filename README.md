@@ -114,11 +114,35 @@ Relevant methods:
 - `Buffer::addUsedGlyph(string $key, int $gid, array $text)`: records a glyph and the codepoints it was selected for, and returns its character code.
 - `Buffer::setSubsetMode(bool $subset)`: sets the subset mode of the fonts loaded afterwards without an explicit mode.
 
+### Glyphs by index
+
+A glyph of a GID encoded font can be recorded by glyph index, with the text it extracts as. This draws glyphs the cmap does not reach, such as ligatures, conjuncts and contextual forms:
+
+```php
+$code = $stack->addCurrentGlyph(412, [0x0915, 0x094D, 0x0937]); // one glyph for three codepoints
+$none = $stack->addCurrentGlyph(97, []);                         // a glyph that extracts as nothing
+```
+
+- The `/W` width of a glyph recorded this way is its advance in the `hmtx` table of the font program, scaled to 1000 units per em and rounded as the importer does.
+- A glyph recorded with an empty text maps to an empty string in the `/ToUnicode` CMap. `Buffer::addUsedGlyph()` rejects an empty text, as it does not know the glyph width.
+- Each text of a glyph gets its own code (see Alias codes below).
+- The metrics are read from the font program, once per program file; the definition file needs no extra member. A font without a program file cannot be used.
+- Glyph 0 (`.notdef`) is not recorded and is shown with code 0.
+
+Relevant methods:
+
+- `Stack::addCurrentGlyph(int $gid, array $text)`: records a glyph of the current font by index and returns its character code.
+- `Stack::getCurrentCodeText(int $code)`: codepoints a recorded code extracts as.
+- `Stack::getCurrentGlyphCount()`: number of glyphs of the current font.
+- `Stack::getCurrentUnitsPerEm()`: units per em of the current font program.
+- `Stack::getCurrentGlyphWidth(int $gid)`: advance of a glyph, in 1000 units per em.
+- `GlyphMetrics::read()`, `GlyphMetrics::readFile()`: units per em, glyph count and advances of an sfnt program.
+
 ### Alias codes
 
 A glyph can be shown for more than one text: two codepoints the cmap maps to the same glyph (for example U+007C and U+2223 in some fonts), or a codepoint and a variation sequence. The first text recorded for a glyph keeps the glyph index as its code; every other text gets an alias code at or above the glyph count of the font, so each code extracts its own text. A font with alias codes writes a `/CIDToGIDMap` stream instead of `/Identity`, and the `/W` array gives each alias code the width of its glyph.
 
-The glyph count is read from the `numGlyphs` key of the definition file, or from the `maxp` table of the font program when the key is missing. Without a glyph count, or when the 16-bit codes are exhausted, the glyph index is returned and the code extracts the first text.
+The glyph count is read from the `numGlyphs` key of the definition file, or from the `maxp` table of the font program when the key is missing. Without a glyph count, or when the 16-bit codes are exhausted, the glyph index is returned and the code extracts the first text; `Stack::getCurrentCodeText()` tells which text a code extracts.
 
 ### Variation sequences
 

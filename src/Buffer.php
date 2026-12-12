@@ -349,6 +349,8 @@ abstract class Buffer
      * extracts its own text. Alias codes start at the glyph count of the font; with no
      * glyph count, or when the 16-bit codes are exhausted, the glyph index is returned.
      *
+     * A glyph that extracts as no character is recorded with Stack::addCurrentGlyph().
+     *
      * @param string          $key  The font key
      * @param int             $gid  The glyph index, in the 0..65535 range
      * @param array<int, int> $text The Unicode codepoints the glyph was selected for
@@ -373,6 +375,21 @@ abstract class Buffer
             throw new FontException('The text of the glyph ' . $gid . ' is empty');
         }
 
+        return $this->recordUsedGlyph($key, $gid, $text);
+    }
+
+    /**
+     * Record a glyph used by the document with the text it extracts as, possibly empty,
+     * and return the character code that shows it (see addUsedGlyph()).
+     *
+     * @param string    $key  Key of a loaded font
+     * @param int       $gid  The glyph index, in the 0..65535 range
+     * @param list<int> $text The Unicode codepoints the glyph extracts as, or none
+     *
+     * @return int The character code.
+     */
+    protected function recordUsedGlyph(string $key, int $gid, array $text): int
+    {
         if (!isset($this->font[$key]['usedgid'][$gid])) {
             $this->setUsedCodeText($key, $gid, $text);
             return $gid;
@@ -529,17 +546,17 @@ abstract class Buffer
     /**
      * Record the codepoints of a character code of a GID encoded font.
      *
-     * 'usedgid' holds the first codepoint of every code, 'usedseq' the full text of the
-     * codes shown for more than one codepoint.
+     * 'usedgid' holds the first codepoint of every code (0 for an empty text), 'usedseq'
+     * the full text of the codes shown for no codepoint or for more than one.
      *
      * @param string          $key  The font key
      * @param int             $code Character code
-     * @param array<int, int> $text Codepoints, at least one
+     * @param array<int, int> $text Codepoints
      */
     protected function setUsedCodeText(string $key, int $code, array $text): void
     {
         $this->font[$key]['usedgid'][$code] = $text[0] ?? 0;
-        if (\count($text) > 1) {
+        if (\count($text) !== 1) {
             $this->font[$key]['usedseq'][$code] = $text;
         }
     }

@@ -17,6 +17,7 @@ declare(strict_types=1);
 
 namespace Com\Tecnick\Pdf\Font;
 
+use Com\Tecnick\File\File as ObjFile;
 use Com\Tecnick\Pdf\Font\Exception as FontException;
 use Com\Tecnick\Unicode\Data\BidiClass;
 use Com\Tecnick\Unicode\Data\Type as UnicodeType;
@@ -155,6 +156,15 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
      * @var array<string, TFontMetric>
      */
     protected array $metric = [];
+
+    /**
+     * Glyph metrics read from the font programs, indexed by font directory and file name.
+     *
+     * A program whose metrics cannot be read is stored as null.
+     *
+     * @var array<string, GlyphMetrics|null>
+     */
+    protected array $glyphMetrics = [];
 
     /**
      * Insert a font into the stack
@@ -424,6 +434,148 @@ class Stack extends \Com\Tecnick\Pdf\Font\Buffer
     public function isCurrentGidEncoded(): bool
     {
         return $this->getFont($this->getCurrentStackItem()['key'])['gidenc'];
+    }
+
+    /**
+     * Returns the glyph metrics read from the program of a font.
+     *
+     * Each program file is read once, also when its metrics cannot be read.
+     *
+     * @param string $key The font key
+     *
+     * @throws FontException if the font is not loaded, has no program file, or the metrics
+     *                       of its program cannot be read
+     */
+    protected function getGlyphMetrics(string $key): GlyphMetrics
+    {
+        $font = $this->getFont($key);
+        if ($font['file'] === '') {
+            throw new FontException('The font ' . $key . ' has no font program to read the glyph metrics from');
+        }
+
+        $cachekey = $font['dir'] . '|' . $font['file'];
+        if (!\array_key_exists($cachekey, $this->glyphMetrics)) {
+            $metrics = null;
+            $file = FontPaths::findFontFile($font['dir'], $font['file']);
+            if ($file !== '') {
+                $fileHelper = $this->fileHelper ?? new ObjFile(allowedPaths: FontPaths::buildAllowedPaths());
+                $metrics = GlyphMetrics::readFile(
+                    FontPaths::getFileHelper($fileHelper, $file) ?? $fileHelper,
+                    $file,
+                    \str_ends_with($font['file'], '.z'),
+                    $font['length1'] + $font['length2'],
+                );
+            }
+
+            $this->glyphMetrics[$cachekey] = $metrics;
+        }
+
+        $metrics = $this->glyphMetrics[$cachekey];
+        if ($metrics === null) {
+            throw new FontException('Unable to read the glyph metrics of the font program ' . $font['file']);
+        }
+
+        // a definition without a glyph count takes it from the program read here
+        $this->glyphCounts[$cachekey] ??= $metrics->getNumGlyphs();
+        return $metrics;
+    }
+
+    /**
+     * Record a glyph of the current font by glyph index, with the text it extracts as, and
+     * return the character code that shows it.
+     *
+     * The glyph width written in the font dictionary is read from the font program. Each
+     * text of a glyph gets its own code (see Buffer::addUsedGlyph()). Glyph 0 (.notdef) is
+     * not recorded and is shown with code 0, as ordArrToGidStr() does.
+     *
+     * @param int             $gid  Glyph index, in the 0..getCurrentGlyphCount()-1 range.
+     * @param array<int, int> $text Unicode codepoints the glyph extracts as, or none.
+     *
+     * @return int The character code.
+     *
+     * @throws FontException if the current font is not GID encoded, its program cannot be
+     *                       read, or the glyph index is out of range
+     */
+    public function addCurrentGlyph(int $gid, array $text): int
+    {
+        $key = $this->getCurrentStackItem()['key'];
+        if (!$this->getFont($key)['gidenc']) {
+            throw new FontException('The font ' . $key . ' does not encode its text as glyph indices');
+        }
+
+        $width = $this->getCurrentGlyphWidth($gid);
+        if ($gid === 0) {
+            return 0;
+        }
+
+        $this->font[$key]['gw'][$gid] = $width;
+        return $this->recordUsedGlyph($key, $gid, \array_values($text));
+    }
+
+    /**
+     * Returns the codepoints a recorded character code of the current font extracts as.
+     *
+     * @param int $code Character code returned by addCurrentGlyph() or ordArrToGidStr(); code 0
+     *                  (.notdef) is never recorded.
+     *
+     * @return array<int, int>
+     *
+     * @throws FontException if the code has not been recorded
+     */
+    public function getCurrentCodeText(int $code): array
+    {
+        $key = $this->getCurrentStackItem()['key'];
+        if (!isset($this->getFont($key)['usedgid'][$code])) {
+            throw new FontException('The character code ' . $code . ' has not been recorded in the font ' . $key);
+        }
+
+        return $this->getUsedCodeText($key, $code);
+    }
+
+    /**
+     * Returns the number of glyphs of the current font, read from its program.
+     *
+     * @throws FontException if the program of the current font cannot be read
+     */
+    public function getCurrentGlyphCount(): int
+    {
+        $key = $this->getCurrentStackItem()['key'];
+        $num = $this->getGlyphMetrics($key)->getNumGlyphs();
+        $base = $this->getAliasBase($key);
+
+        // a glyph index cannot reach the alias codes, which start at the recorded glyph count
+        return $base > 0 ? \min($base, $num) : $num;
+    }
+
+    /**
+     * Returns the units per em of the program of the current font.
+     *
+     * @throws FontException if the program of the current font cannot be read
+     */
+    public function getCurrentUnitsPerEm(): int
+    {
+        return $this->getGlyphMetrics($this->getCurrentStackItem()['key'])->getUnitsPerEm();
+    }
+
+    /**
+     * Returns the advance width of a glyph of the current font, in 1000 units per em, as
+     * written in the font dictionary.
+     *
+     * @param int $gid Glyph index, in the 0..getCurrentGlyphCount()-1 range.
+     *
+     * @throws FontException if the program of the current font cannot be read or the glyph
+     *                       index is out of range
+     */
+    public function getCurrentGlyphWidth(int $gid): int
+    {
+        $num = $this->getCurrentGlyphCount();
+        if ($gid < 0 || $gid >= $num) {
+            throw new FontException(
+                'The glyph index ' . $gid . ' is outside the 0..' . ($num - 1) . ' range of the current font',
+            );
+        }
+
+        return $this->getGlyphMetrics($this->getCurrentStackItem()['key'])->getAdvance($gid);
     }
 
     /**
