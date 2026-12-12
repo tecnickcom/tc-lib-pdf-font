@@ -15,6 +15,7 @@
 
 namespace Test;
 
+use Com\Tecnick\Pdf\Font\Stack;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -230,5 +231,104 @@ class TestUtil extends TestCase
         }
 
         return $map;
+    }
+
+    /**
+     * Returns the fonts block written with the CIDSet streams.
+     *
+     * @throws \Com\Tecnick\File\Exception
+     * @throws \Com\Tecnick\Pdf\Font\Exception
+     * @throws \Com\Tecnick\Pdf\Encrypt\Exception
+     */
+    protected function getFontsBlock(Stack $stack): string
+    {
+        $objnum = 100;
+        $out = new \Com\Tecnick\Pdf\Font\Output(
+            $stack->getFonts(),
+            $objnum,
+            new \Com\Tecnick\Pdf\Encrypt\Encrypt(false),
+            null,
+            null,
+            true,
+        );
+        return $out->getFontsBlock();
+    }
+
+    /**
+     * Returns the uncompressed data of the stream of the given object.
+     */
+    protected function getStreamData(string $block, int $objnum): string
+    {
+        $objpos = \strpos($block, $objnum . " 0 obj\n");
+        $this->assertNotFalse($objpos);
+        $start = \strpos($block, " stream\n", $objpos);
+        $this->assertNotFalse($start);
+        $start += 8;
+        $end = \strpos($block, "\nendstream", $start);
+        $this->assertNotFalse($end);
+
+        $data = \gzuncompress(\substr($block, $start, $end - $start));
+        $this->assertNotFalse($data);
+        return $data;
+    }
+
+    /**
+     * Returns the object number referenced by the given dictionary key.
+     */
+    protected function getRef(string $block, string $name): int
+    {
+        $matches = [];
+        $this->assertSame(1, \preg_match('#/' . $name . ' (\d+) 0 R#', $block, $matches));
+        return (int) ($matches[1] ?? 0);
+    }
+
+    /**
+     * Returns the data of a stream encoded with the PNG Up predictor over rows of two bytes.
+     *
+     * @param string $data Predicted rows, each one prefixed with its filter type.
+     */
+    protected function undoPngUp(string $data): string
+    {
+        $out = '';
+        $prev = "\0\0";
+        foreach (\str_split($data, 3) as $row) {
+            $this->assertSame("\x02", $row[0]);
+            $cur =
+                \chr((\ord($row[1] ?? "\0") + \ord($prev[0])) & 0xFF)
+                . \chr((\ord($row[2] ?? "\0") + \ord($prev[1])) & 0xFF);
+            $out .= $cur;
+            $prev = $cur;
+        }
+
+        return $out;
+    }
+
+    /**
+     * Returns the glyph offsets of the loca table of a font program.
+     *
+     * @return array<int, int>
+     */
+    protected function getLoca(string $program): array
+    {
+        $numTables = (\ord($program[4] ?? "\0") << 8) | \ord($program[5] ?? "\0");
+        $short = false;
+        $loca = '';
+        for ($idx = 0; $idx < $numTables; ++$idx) {
+            $rec = 12 + ($idx * 16);
+            $tag = \substr($program, $rec, 4);
+            /** @var array{1: int, 2: int} $pos */
+            $pos = \unpack('N2', $program, $rec + 8);
+            if ($tag === 'head') {
+                $short = \substr($program, $pos[1] + 50, 2) === "\0\0";
+            } elseif ($tag === 'loca') {
+                $loca = \substr($program, $pos[1], $pos[2]);
+            }
+        }
+
+        $this->assertNotSame('', $loca);
+        /** @var array<int, int> $offsets */
+        $unpacked = \unpack($short ? 'n*' : 'N*', $loca);
+        $offsets = \array_values($unpacked === false ? [] : $unpacked);
+        return $short ? \array_map(static fn(int $off): int => $off * 2, $offsets) : $offsets;
     }
 }
