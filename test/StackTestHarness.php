@@ -25,19 +25,32 @@ namespace Test;
  * @license   https://www.gnu.org/copyleft/lesser.html GNU-LGPL v3 (see LICENSE)
  * @link      https://github.com/tecnickcom/tc-lib-pdf-font
  *
- * @phpstan-import-type TBBox from \Com\Tecnick\Pdf\Font\Stack
+ * @phpstan-import-type TFontMetric from \Com\Tecnick\Pdf\Font\Stack
  */
 class StackTestHarness extends \Com\Tecnick\Pdf\Font\Stack
 {
     /**
-     * @param array<int, array<int, int>> $map    Bounding boxes indexed by character code.
-     * @param float                       $wratio Horizontal ratio.
-     * @param float                       $cratio Vertical ratio.
+     * Returns the metric of a stack entry, read from the metric cache.
      *
-     * @return array<int, TBBox>
+     * @return TFontMetric
+     *
+     * @throws \Com\Tecnick\Pdf\Font\Exception
      */
-    public function runScaleBBoxMap(array $map, float $wratio, float $cratio): array
+    public function runGetFontMetric(int $idx): array
     {
-        return $this->scaleBBoxMap($map, $wratio, $cratio);
+        return $this->getFontMetric($idx);
+    }
+
+    /**
+     * Encodes the codepoints with an empty code cache.
+     *
+     * @param array<int, int> $uniarr Array of character codepoints.
+     *
+     * @throws \Com\Tecnick\Pdf\Font\Exception
+     */
+    public function runOrdArrToGidStrUncached(array $uniarr): string
+    {
+        $this->gidcode = [];
+        return $this->ordArrToGidStr($uniarr);
     }
 }

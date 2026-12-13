@@ -154,7 +154,7 @@ class StackTest extends TestUtil
         $family = $this->importIsolatedSans();
         $cfont = $stack->insert($objnum, $family, '', 12, -0.1, 0.9, '', null);
         $this->assertNotEmpty($cfont);
-        $this->assertNotEmpty($cfont['cbbox']);
+        $this->assertSame([], $cfont['cbbox']);
 
         $this->bcAssertEqualsWithDelta([0.162, 0.0, 7.0308, 8.748], $stack->getCharBBox(65), 0.0001);
 
@@ -620,25 +620,25 @@ class StackTest extends TestUtil
     }
 
     /**
-     * The metric scales the four corners of every box it is given, and skips a box that
-     * does not hold four.
+     * A box that does not hold four corners is skipped, and the box of the other map is
+     * read.
      *
      * @throws FontException
      */
     public function testAGlyphBoxWithoutFourCornersIsNotScaled(): void
     {
-        $harness = new StackTestHarness(1);
+        $this->prepareTestEnvironment();
+        $objnum = 1;
+        $stack = new \Com\Tecnick\Pdf\Font\Stack(1);
 
-        $scaled = $harness->runScaleBBoxMap(
-            [
-                65 => [1, 2, 3],
-                66 => [1, 2, 3, 4],
-            ],
-            2.0,
-            3.0,
+        \file_put_contents(
+            $this->getFontPath() . 'shortboxu.json',
+            '{"type":"Type1","desc":{"FontBBox":"[0 0 0 0]"},"cw":{"65":400},'
+            . '"cbboxu":{"65":[1,2,3]},"cbbox":{"65":[10,20,30,40]}}',
         );
 
-        $this->assertSame([66 => [2.0, 6.0, 6.0, 12.0]], $scaled);
+        $stack->insert($objnum, 'shortboxu', '', 2000, 0, 1.5, $this->getFontPath() . 'shortboxu.json', null);
+        $this->assertSame([30.0, 40.0, 90.0, 80.0], $stack->getCharBBox(65));
     }
 
     // -------------------------------------------------------------------------
