@@ -361,7 +361,7 @@ class OutputTest extends TestUtil
 
         $this->assertIsArray($subchars);
         $this->assertNotEmpty($subchars);
-        $first = \array_values($subchars)[0] ?? null;
+        $first = \reset($subchars);
         $this->assertIsArray($first);
         $this->assertArrayHasKey(960, $first);
         $this->assertArrayHasKey(8776, $first);
