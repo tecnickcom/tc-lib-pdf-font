@@ -349,6 +349,9 @@ The script:
 2. Installs the `util` dependencies, which download the font sources from GitHub.
 3. Clears `target/fonts/`.
 4. Runs `bulk_convert.php`, which scans the mirror package and writes converted fonts under `target/fonts/`.
+5. Records the build in `target/fonts/.buildinfo.json`: a hash of `src/`, `composer.json`, `util/composer.json`, the conversion scripts, the installed versions of the required packages and the iconv and mbstring availability, and the size of every generated file.
+
+When `target/fonts/.buildinfo.json` matches the current hash and every recorded file is present with its recorded size, the script exits without downloading or converting anything. Run `php util/build_fonts.php --force` to rebuild anyway. A failed conversion leaves no build record, so the next run starts over.
 
 It requires PHP, Composer and network access. It does not need make or a POSIX shell, so it also runs on Windows. In a repository clone the same step is available as `composer fonts` and `make fonts`.
 
@@ -358,11 +361,11 @@ When the package is installed as a dependency, run the script from its location 
 php vendor/tecnickcom/tc-lib-pdf-font/util/build_fonts.php
 ```
 
-The fonts are written to `vendor/tecnickcom/tc-lib-pdf-font/target/fonts/`. Composer replaces the package directory on update or reinstall, which removes them, so run the script again afterwards.
+The fonts are written to `vendor/tecnickcom/tc-lib-pdf-font/target/fonts/`. Composer replaces the package directory on update or reinstall, which removes them, so run the script again afterwards. Running it from a Composer hook after every install or update is cheap: it rebuilds only when this package has been replaced.
 
 Notes:
 
-- `build_fonts.php` takes no options. To write the fonts to another directory, run `php util/bulk_convert.php --outpath=/your/path/` after `build_fonts.php` has installed the `util` dependencies at least once.
+- `--force` is the only option of `build_fonts.php`. To write the fonts to another directory, run `php util/bulk_convert.php --outpath=/your/path/` after `build_fonts.php` has installed the `util` dependencies at least once.
 - `bulk_convert.php --indir=/your/fonts/` reads the font families from another directory, with one sub directory per family, instead of the mirror package.
 - `bulk_convert.php` also attempts OTF conversion via FontForge (`fontforge -script otf2ttf.ff ...`) before import. Without FontForge, OTF files are reported and skipped. The mirrored font set contains no OTF files.
 
