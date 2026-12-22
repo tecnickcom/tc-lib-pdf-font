@@ -35,7 +35,7 @@ use Com\Tecnick\Pdf\Font\Subset;
  */
 class SubsetChecksumTest extends TestUtil
 {
-    private const MIRROR = 'util/vendor/tecnickcom/tc-font-mirror/freefont/';
+    private const string MIRROR = 'util/vendor/tecnickcom/tc-font-mirror/freefont/';
 
     /**
      * Load the definition and the raw program of the bundled FreeSans font.

@@ -410,6 +410,7 @@ class SubsetTest extends TestUtil
              *
              * @return array<int, bool>
              */
+            #[\Override]
             protected function findCompositeGlyphs(array $new_sga, int $key): array
             {
                 if (!$this->added) {
@@ -454,6 +455,7 @@ class SubsetTest extends TestUtil
              *
              * @return array<int, bool>
              */
+            #[\Override]
             protected function findCompositeGlyphs(array $new_sga, int $key): array
             {
                 if ($this->first) {

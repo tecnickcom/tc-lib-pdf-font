@@ -35,7 +35,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 class StackRepeatedWorkTest extends TestUtil
 {
-    private const SEPARATORS = [
+    private const array SEPARATORS = [
         BidiClass::B->value,
         BidiClass::S->value,
         BidiClass::WS->value,

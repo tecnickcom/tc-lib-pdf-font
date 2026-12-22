@@ -38,7 +38,7 @@ class GlyphMetricsTest extends TestUtil
     /**
      * Advances of the fixture glyphs in 1000 units per em.
      */
-    protected const FIXTURE_ADVANCES = [500, 250, 537, 562, 488, 0, 977, 635, 635];
+    protected const array FIXTURE_ADVANCES = [500, 250, 537, 562, 488, 0, 977, 635, 635];
 
     /**
      * Returns an sfnt program with head, hhea, maxp and hmtx tables, in this order.

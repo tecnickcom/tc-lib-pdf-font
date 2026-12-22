@@ -34,9 +34,9 @@ use Com\Tecnick\Pdf\Font\Import;
  */
 class FixedPitchFlagTest extends TestUtil
 {
-    private const MIRROR = '/util/vendor/tecnickcom/tc-font-mirror/';
+    private const string MIRROR = '/util/vendor/tecnickcom/tc-font-mirror/';
 
-    private const FIXED_PITCH = 1;
+    private const int FIXED_PITCH = 1;
 
     /**
      * Import the given mirror font under a name of our choosing and return its flags.

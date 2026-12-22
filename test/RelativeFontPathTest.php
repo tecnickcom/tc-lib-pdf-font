@@ -34,7 +34,7 @@ use Com\Tecnick\Pdf\Font\Import;
  */
 class RelativeFontPathTest extends TestUtil
 {
-    private const MIRROR = '/util/vendor/tecnickcom/tc-font-mirror/core/Symbol.afm';
+    private const string MIRROR = '/util/vendor/tecnickcom/tc-font-mirror/core/Symbol.afm';
 
     /**
      * Run the callback with the working directory set to the font directory.

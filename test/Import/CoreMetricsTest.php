@@ -38,7 +38,7 @@ use PHPUnit\Framework\TestCase;
  */
 class CoreMetricsTest extends TestCase
 {
-    private const HELVETICA_AFM = __DIR__ . '/../../util/vendor/tecnickcom/tc-font-mirror/core/Helvetica.afm';
+    private const string HELVETICA_AFM = __DIR__ . '/../../util/vendor/tecnickcom/tc-font-mirror/core/Helvetica.afm';
 
     /** @var TFontData */
     private static array $fdtTemplate = [

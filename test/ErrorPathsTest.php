@@ -33,7 +33,7 @@ use Com\Tecnick\Pdf\Font\Stack;
  */
 class ErrorPathsTest extends TestUtil
 {
-    private const MIRROR = 'util/vendor/tecnickcom/tc-font-mirror/';
+    private const string MIRROR = 'util/vendor/tecnickcom/tc-font-mirror/';
 
     private function mirror(string $sub): string
     {

@@ -49,6 +49,7 @@ class PackageFontsTest extends TestUtil
     /** Directory outside every font directory. */
     private string $outside = '';
 
+    #[\Override]
     protected function setUp(): void
     {
         $root = \dirname(__DIR__);
@@ -68,6 +69,7 @@ class PackageFontsTest extends TestUtil
         \define('K_PATH_FONTS', $this->kpath);
     }
 
+    #[\Override]
     protected function tearDown(): void
     {
         if ($this->inputDir !== '') {
@@ -95,6 +97,7 @@ class PackageFontsTest extends TestUtil
     public function testPackagePathsLeaveOutAFilesystemRoot(): void
     {
         $paths = new class extends FontPaths {
+            #[\Override]
             public static function getInputPath(): string
             {
                 $dir = __DIR__;
@@ -105,6 +108,7 @@ class PackageFontsTest extends TestUtil
                 return $dir;
             }
 
+            #[\Override]
             public static function getOutputPath(): string
             {
                 return __DIR__ . '/no-such-directory';

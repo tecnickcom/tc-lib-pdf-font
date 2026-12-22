@@ -121,6 +121,7 @@ class GidEncodingTest extends TestUtil
      * @throws \Com\Tecnick\Pdf\Encrypt\Exception
      * @throws FontException
      */
+    #[\Override]
     protected function getFontsBlock(\Com\Tecnick\Pdf\Font\Stack $stack): string
     {
         $objnum = 100;

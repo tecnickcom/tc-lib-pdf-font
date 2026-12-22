@@ -34,9 +34,9 @@ use Com\Tecnick\Pdf\Font\Import;
  */
 class SymbolicEncodingSchemeTest extends TestUtil
 {
-    private const SYMBOLIC = 4;
+    private const int SYMBOLIC = 4;
 
-    private const NONSYMBOLIC = 32;
+    private const int NONSYMBOLIC = 32;
 
     /**
      * Write a minimal AFM declaring the given name and encoding scheme.

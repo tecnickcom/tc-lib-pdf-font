@@ -27,13 +27,13 @@ namespace Test;
  */
 class FontFamilyLicenseTermsTest extends TestUtil
 {
-    private const MIRROR = '/util/vendor/tecnickcom/tc-font-mirror/';
+    private const string MIRROR = '/util/vendor/tecnickcom/tc-font-mirror/';
 
-    private const GPL3 = "                    GNU GENERAL PUBLIC LICENSE\n                       Version 3, 29 June 2007\n";
+    private const string GPL3 = "                    GNU GENERAL PUBLIC LICENSE\n                       Version 3, 29 June 2007\n";
 
-    private const EXCEPTION = "As a special exception, if you create a document which\nuses this font, and embed this font into the document.\n";
+    private const string EXCEPTION = "As a special exception, if you create a document which\nuses this font, and embed this font into the document.\n";
 
-    private const ADOBE =
+    private const string ADOBE =
         "This file and the 14 PostScript(R) AFM files it accompanies may be used,\n"
             . "provided that the AFM files are not distributed without this file.\n"
             . "Adobe Systems has no responsibility or obligation to support the use of the AFM files.\n";
@@ -44,6 +44,7 @@ class FontFamilyLicenseTermsTest extends TestUtil
     /** Output directory. */
     private string $outdir = '';
 
+    #[\Override]
     protected function setUp(): void
     {
         if (!\is_file($this->afm())) {

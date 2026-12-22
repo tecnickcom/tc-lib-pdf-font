@@ -36,6 +36,7 @@ class BuildFontsScriptTest extends TestUtil
     /** Package root inside the test layout. */
     private string $pkg = '';
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->base = \dirname(__DIR__) . '/target/tmpbuildfonts';
@@ -75,6 +76,7 @@ class BuildFontsScriptTest extends TestUtil
         );
     }
 
+    #[\Override]
     protected function tearDown(): void
     {
         self::removeDirectory($this->base);

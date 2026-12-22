@@ -35,7 +35,7 @@ use Com\Tecnick\Pdf\Font\Stack;
  */
 class StackUnicodeWidthTest extends TestUtil
 {
-    private const HELVETICA_AFM = __DIR__ . '/../util/vendor/tecnickcom/tc-font-mirror/core/Helvetica.afm';
+    private const string HELVETICA_AFM = __DIR__ . '/../util/vendor/tecnickcom/tc-font-mirror/core/Helvetica.afm';
 
     private function prepareTestEnvironment(): void
     {

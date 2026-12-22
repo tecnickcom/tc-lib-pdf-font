@@ -33,7 +33,7 @@ use Com\Tecnick\Pdf\Font\Import;
  */
 class CoreSymbolicWidthsTest extends TestUtil
 {
-    private const MIRROR = 'util/vendor/tecnickcom/tc-font-mirror/core/';
+    private const string MIRROR = 'util/vendor/tecnickcom/tc-font-mirror/core/';
 
     /**
      * Import a bundled AFM font and return its widths indexed by character code.

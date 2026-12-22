@@ -121,11 +121,13 @@ class LoadTestHarness extends \Com\Tecnick\Pdf\Font\Load
         return $this->data['desc']['Flags'];
     }
 
+    #[\Override]
     protected function getFontInfo(): void
     {
         // Keep the preloaded test data and skip filesystem reads.
     }
 
+    #[\Override]
     public function setFileData(): void
     {
         // Avoid dependency on actual font files for internal branch checks.

@@ -36,7 +36,7 @@ class CmapSubtableBoundsTest extends TestUtil
      * Bytes of the table that follows the cmap one. Every one of them would decode as a
      * glyph index, so reading any of them is visible in the resulting map.
      */
-    private const NEXT_TABLE = "\x77\x77\x77\x77\x77\x77\x77\x77\x77\x77\x77\x77\x77\x77\x77\x77";
+    private const string NEXT_TABLE = "\x77\x77\x77\x77\x77\x77\x77\x77\x77\x77\x77\x77\x77\x77\x77\x77";
 
     /**
      * Build a TrueType importer over a synthetic font holding a single cmap subtable

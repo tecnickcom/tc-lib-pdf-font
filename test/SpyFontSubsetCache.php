@@ -50,6 +50,7 @@ class SpyFontSubsetCache implements FontSubsetCacheInterface
      */
     public array $setCalls = [];
 
+    #[\Override]
     public function get(string $key): ?string
     {
         $this->getCalls[] = $key;
@@ -57,6 +58,7 @@ class SpyFontSubsetCache implements FontSubsetCacheInterface
         return $this->store[$key] ?? null;
     }
 
+    #[\Override]
     public function set(string $key, string $subsetFont): void
     {
         $this->setCalls[] = $key;

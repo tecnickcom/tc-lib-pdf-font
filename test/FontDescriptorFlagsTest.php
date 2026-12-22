@@ -34,11 +34,11 @@ use Com\Tecnick\Pdf\Font\Import;
  */
 class FontDescriptorFlagsTest extends TestUtil
 {
-    private const MIRROR = '/util/vendor/tecnickcom/tc-font-mirror/';
+    private const string MIRROR = '/util/vendor/tecnickcom/tc-font-mirror/';
 
-    private const SYMBOLIC = 4;
+    private const int SYMBOLIC = 4;
 
-    private const NONSYMBOLIC = 32;
+    private const int NONSYMBOLIC = 32;
 
     /**
      * Returns the descriptor flags of an imported font.

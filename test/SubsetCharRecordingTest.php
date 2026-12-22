@@ -42,12 +42,12 @@ use Com\Tecnick\Pdf\Font\Zlib;
  */
 class SubsetCharRecordingTest extends TestUtil
 {
-    private const MIRROR = '/util/vendor/tecnickcom/tc-font-mirror/';
+    private const string MIRROR = '/util/vendor/tecnickcom/tc-font-mirror/';
 
     /**
      * A codepoint above the seeded 0..255 range, carried by FreeSerif.
      */
-    private const EURO = 0x20AC;
+    private const int EURO = 0x20AC;
 
     /**
      * @throws FileException

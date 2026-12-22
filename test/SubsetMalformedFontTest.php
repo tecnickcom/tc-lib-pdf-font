@@ -35,7 +35,7 @@ use Com\Tecnick\Pdf\Font\Subset;
  */
 class SubsetMalformedFontTest extends TestUtil
 {
-    private const MIRROR = 'util/vendor/tecnickcom/tc-font-mirror/';
+    private const string MIRROR = 'util/vendor/tecnickcom/tc-font-mirror/';
 
     /**
      * The library default font data array, used as the base of the fixtures.

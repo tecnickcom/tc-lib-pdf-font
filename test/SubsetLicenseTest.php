@@ -40,7 +40,7 @@ use Com\Tecnick\Pdf\Font\Subset;
  */
 class SubsetLicenseTest extends TestUtil
 {
-    private const MIRROR = 'util/vendor/tecnickcom/tc-font-mirror/freefont/';
+    private const string MIRROR = 'util/vendor/tecnickcom/tc-font-mirror/freefont/';
 
     /**
      * Return the offset of a table in the directory of a TrueType program.

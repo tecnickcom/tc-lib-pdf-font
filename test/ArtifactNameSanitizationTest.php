@@ -34,7 +34,7 @@ use Com\Tecnick\Pdf\Font\Import;
  */
 class ArtifactNameSanitizationTest extends TestUtil
 {
-    private const MIRROR = '/util/vendor/tecnickcom/tc-font-mirror/freefont/FreeSans.ttf';
+    private const string MIRROR = '/util/vendor/tecnickcom/tc-font-mirror/freefont/FreeSans.ttf';
 
     /**
      * Copy the mirror font under a name carrying the given extension.

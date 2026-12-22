@@ -37,7 +37,7 @@ use Com\Tecnick\Pdf\Font\Stack;
  */
 class FontProgramInflationBoundTest extends TestUtil
 {
-    private const MIRROR = '/util/vendor/tecnickcom/tc-font-mirror/freefont/FreeSans.ttf';
+    private const string MIRROR = '/util/vendor/tecnickcom/tc-font-mirror/freefont/FreeSans.ttf';
 
     /**
      * Write a TrueTypeUnicode definition and the compressed program it names.

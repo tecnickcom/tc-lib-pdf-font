@@ -33,7 +33,7 @@ use Com\Tecnick\Pdf\Font\Zlib;
  */
 class TypeOneSegmentsTest extends TestUtil
 {
-    private const MIRROR = 'util/vendor/tecnickcom/tc-font-mirror/pdfa/pfb/PDFAHelvetica.pfb';
+    private const string MIRROR = 'util/vendor/tecnickcom/tc-font-mirror/pdfa/pfb/PDFAHelvetica.pfb';
 
     /**
      * Build a PFB segment header.

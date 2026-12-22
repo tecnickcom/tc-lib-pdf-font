@@ -41,7 +41,7 @@ use Com\Tecnick\Pdf\Font\Zlib;
  */
 class SubsetTableOrderTest extends TestUtil
 {
-    private const MIRROR = '/util/vendor/tecnickcom/tc-font-mirror/';
+    private const string MIRROR = '/util/vendor/tecnickcom/tc-font-mirror/';
 
     /**
      * @throws FileException

@@ -37,14 +37,14 @@ use Com\Tecnick\Pdf\Font\Stack;
  */
 class TypeOneUnicodeMetricsTest extends TestUtil
 {
-    private const MIRROR = '/util/vendor/tecnickcom/tc-font-mirror/pdfa/pfb/';
+    private const string MIRROR = '/util/vendor/tecnickcom/tc-font-mirror/pdfa/pfb/';
 
     /**
      * WinAnsi byte and Unicode codepoint of the glyphs the two maps must agree on.
      *
      * @var array<string, array{0: int, 1: int}>
      */
-    private const GLYPHS = [
+    private const array GLYPHS = [
         'quoteright' => [146, 0x2019],
         'quotedblleft' => [147, 0x201C],
         'Euro' => [128, 0x20AC],

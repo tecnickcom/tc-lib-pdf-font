@@ -39,7 +39,7 @@ class NotdefMetricsTest extends TestUtil
      *
      * @var array<int, int>
      */
-    private const ADVANCES = [0 => 500, 1 => 700, 2 => 900];
+    private const array ADVANCES = [0 => 500, 1 => 700, 2 => 900];
 
     /**
      * Builds a font whose hmtx holds the advances above and whose glyf holds one header per

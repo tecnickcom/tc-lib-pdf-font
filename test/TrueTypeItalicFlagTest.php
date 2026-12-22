@@ -31,9 +31,9 @@ use Com\Tecnick\Pdf\Font\Import;
 class TrueTypeItalicFlagTest extends TestUtil
 {
     /** Bit 7 of the PDF font descriptor flags (ISO 32000-1 Table 123). */
-    private const ITALIC = 64;
+    private const int ITALIC = 64;
 
-    private const MIRROR = 'util/vendor/tecnickcom/tc-font-mirror/freefont/';
+    private const string MIRROR = 'util/vendor/tecnickcom/tc-font-mirror/freefont/';
 
     private function mirror(string $file): string
     {

@@ -32,7 +32,7 @@ use Com\Tecnick\Pdf\Font\Import;
  */
 class EncodingDifferencesTest extends TestUtil
 {
-    private const MIRROR = 'util/vendor/tecnickcom/tc-font-mirror/freefont/FreeSans.ttf';
+    private const string MIRROR = 'util/vendor/tecnickcom/tc-font-mirror/freefont/FreeSans.ttf';
 
     /**
      * @return array<string, mixed>

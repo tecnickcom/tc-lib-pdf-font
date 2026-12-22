@@ -35,7 +35,7 @@ use Com\Tecnick\Pdf\Font\Stack;
  */
 class WinAnsiDuplicateCodesTest extends TestUtil
 {
-    private const MIRROR = '/util/vendor/tecnickcom/tc-font-mirror/';
+    private const string MIRROR = '/util/vendor/tecnickcom/tc-font-mirror/';
 
     /**
      * @throws FileException

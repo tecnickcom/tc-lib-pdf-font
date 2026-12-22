@@ -32,7 +32,7 @@ use Com\Tecnick\Pdf\Font\Import;
  */
 class ImportArtifactsTest extends TestUtil
 {
-    private const MIRROR = '/util/vendor/tecnickcom/tc-font-mirror/';
+    private const string MIRROR = '/util/vendor/tecnickcom/tc-font-mirror/';
 
     /**
      * A TrueType font whose header and table directory are valid but whose tables are not,
