@@ -32,9 +32,9 @@
     "ext-json": "*",
     "ext-pcre": "*",
     "ext-zlib": "*",
-    "tecnickcom/tc-lib-file": "~3.10.0",
-    "tecnickcom/tc-lib-unicode-data": "~3.2.0",
-    "tecnickcom/tc-lib-pdf-encrypt": "~2.13.0"
+    "tecnickcom/tc-lib-file": "~3.10.2",
+    "tecnickcom/tc-lib-unicode-data": "~3.2.1",
+    "tecnickcom/tc-lib-pdf-encrypt": "~2.13.1"
   },
   "suggest": {
     "ext-iconv": "Decodes legacy Macintosh (MacRoman) TrueType name strings",
@@ -43,9 +43,9 @@
   "minimum-stability": "stable",
   "prefer-stable": true,
   "require-dev": {
-    "carthage-software/mago": "1.68.0",
+    "carthage-software/mago": "1.69.0",
     "pdepend/pdepend": "~3.1.0",
-    "phpunit/phpunit": "~12.5.50 || ~13.5.4"
+    "phpunit/phpunit": "~12.5.50 || ~13.5.5"
   },
   "autoload": {
     "psr-4": {
